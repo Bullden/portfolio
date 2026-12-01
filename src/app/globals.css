@@ -48,6 +48,13 @@
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
 
+/* tailwind v4 doesn't give buttons a pointer cursor anymore */
+@layer base {
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
