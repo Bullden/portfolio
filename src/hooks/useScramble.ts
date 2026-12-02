@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+=<>/";
-const DURATION = 700;
+const RANDOM_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+=<>/";
+const ANIMATION_MS = 700;
 
 // Text starts as random letters and turns into the real one, left to right
 export function useScramble(text: string) {
@@ -14,7 +14,7 @@ export function useScramble(text: string) {
     const startedAt = performance.now();
 
     const tick = (now: number) => {
-      const progress = Math.min((now - startedAt) / DURATION, 1);
+      const progress = Math.min((now - startedAt) / ANIMATION_MS, 1);
       const revealed = Math.floor(progress * text.length);
 
       let next = "";
@@ -24,7 +24,7 @@ export function useScramble(text: string) {
         if (i < revealed || char === " ") {
           next = next + char;
         } else {
-          next = next + GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          next = next + RANDOM_CHARS[Math.floor(Math.random() * RANDOM_CHARS.length)];
         }
       }
       setOutput(next);

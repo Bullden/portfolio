@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-const PARAM = "tech";
+const QUERY_KEY = "tech";
 const CHANGE_EVENT = "tech-filter-change";
 
 // Filter lives in the URL (?tech=Next.js), so shared links keep it
@@ -14,15 +14,15 @@ function subscribe(onChange: () => void) {
 }
 
 function getSnapshot() {
-  return new URLSearchParams(window.location.search).get(PARAM);
+  return new URLSearchParams(window.location.search).get(QUERY_KEY);
 }
 
 function setTech(tech: string | null) {
   const url = new URL(window.location.href);
   if (tech) {
-    url.searchParams.set(PARAM, tech);
+    url.searchParams.set(QUERY_KEY, tech);
   } else {
-    url.searchParams.delete(PARAM);
+    url.searchParams.delete(QUERY_KEY);
   }
   window.history.replaceState(null, "", url);
   window.dispatchEvent(new Event(CHANGE_EVENT));

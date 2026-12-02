@@ -1,12 +1,12 @@
 import { LuArrowUpRight } from "react-icons/lu";
-import { SmartLink } from "@/components/atoms/SmartLink";
+import { ExternalLink } from "@/components/atoms/ExternalLink";
 import type { SocialLink } from "@/types/content";
 
 export function ContactRow({ link }: { link: SocialLink }) {
   const Icon = link.icon;
 
   return (
-    <SmartLink
+    <ExternalLink
       href={link.href}
       className="group flex items-center justify-between gap-4 border-b border-line py-4 transition-colors hover:border-faint"
     >
@@ -15,9 +15,9 @@ export function ContactRow({ link }: { link: SocialLink }) {
         {link.label}
       </span>
       <span className="flex items-center gap-2 font-mono text-xs text-subtle">
-        <span className="hidden sm:inline">{link.handle}</span>
+        <span className="hidden sm:inline">{link.username}</span>
         <LuArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
       </span>
-    </SmartLink>
+    </ExternalLink>
   );
 }

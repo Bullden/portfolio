@@ -1,9 +1,9 @@
 import type { AnchorHTMLAttributes } from "react";
 
-type SmartLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
+type ExternalLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { href: string };
 
 // http links open in a new tab, mailto: stays as is
-export function SmartLink({ href, ...props }: SmartLinkProps) {
+export function ExternalLink({ href, ...props }: ExternalLinkProps) {
   const isExternal = href.startsWith("http");
 
   return (

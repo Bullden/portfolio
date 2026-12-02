@@ -1,14 +1,14 @@
 "use client";
 
 import { startTransition, useActionState, useState, type FormEvent } from "react";
-import { Callout } from "@/components/atoms/Callout";
+import { InfoBox } from "@/components/atoms/InfoBox";
 import { LuArrowRight, LuCheck } from "react-icons/lu";
 import { Input, Textarea } from "@/components/atoms/TextField";
 import { FormField } from "@/components/molecules/FormField";
 import {
   hasErrors,
   MESSAGE_MAX,
-  readContactForm,
+  getFormValues,
   validateContact,
   type ContactErrors,
   type ContactState,
@@ -31,7 +31,7 @@ export function ContactForm() {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
 
-    const found = validateContact(readContactForm(formData));
+    const found = validateContact(getFormValues(formData));
     if (hasErrors(found)) {
       setClientErrors(found);
       return;
@@ -43,13 +43,13 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <Callout className="p-6">
+      <InfoBox className="p-6">
         <p className="flex items-center gap-2 font-medium text-fg">
           <LuCheck className="size-5 text-accent" />
           Message sent
         </p>
         <p className="mt-2 text-sm text-muted">Thanks! I&apos;ll get back to you soon.</p>
-      </Callout>
+      </InfoBox>
     );
   }
 

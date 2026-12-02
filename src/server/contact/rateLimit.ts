@@ -1,25 +1,25 @@
 // Simple limiter in memory: max N requests per ip in a time window.
 // Resets when the server restarts, fine for a portfolio
 
-interface Bucket {
+interface Counter {
   count: number;
   resetAt: number;
 }
 
-export function createRateLimiter(limit: number, windowMs: number) {
-  const buckets = new Map<string, Bucket>();
+export function createRateLimiter(limit: number, periodMs: number) {
+  const counters = new Map<string, Counter>();
 
   return function isAllowed(key: string, now = Date.now()) {
-    const bucket = buckets.get(key);
+    const counter = counters.get(key);
 
-    if (!bucket || bucket.resetAt <= now) {
-      buckets.set(key, { count: 1, resetAt: now + windowMs });
+    if (!counter || counter.resetAt <= now) {
+      counters.set(key, { count: 1, resetAt: now + periodMs });
       return true;
     }
 
-    if (bucket.count >= limit) return false;
+    if (counter.count >= limit) return false;
 
-    bucket.count++;
+    counter.count++;
     return true;
   };
 }

@@ -1,7 +1,7 @@
 import type { HTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
-export function Callout({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+export function InfoBox({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div className={cn("rounded-lg border border-accent/20 bg-accent/5", className)} {...props} />
   );

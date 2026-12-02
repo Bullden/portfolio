@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { hasErrors, readContactForm, validateContact } from "./contact";
+import { hasErrors, getFormValues, validateContact } from "./contact";
 
 const valid = {
   name: "John Doe",
@@ -23,11 +23,11 @@ describe("validateContact", () => {
   });
 });
 
-describe("readContactForm", () => {
+describe("getFormValues", () => {
   it("trims values and handles missing fields", () => {
     const formData = new FormData();
     formData.set("name", "  John Doe  ");
 
-    expect(readContactForm(formData)).toEqual({ name: "John Doe", email: "", message: "" });
+    expect(getFormValues(formData)).toEqual({ name: "John Doe", email: "", message: "" });
   });
 });

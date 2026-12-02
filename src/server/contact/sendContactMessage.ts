@@ -1,8 +1,8 @@
 "use server";
 
 import { headers } from "next/headers";
-import { hasErrors, readContactForm, validateContact, type ContactState } from "@/lib/contact";
-import { sendEmail, sendToTelegram } from "./channels";
+import { hasErrors, getFormValues, validateContact, type ContactState } from "@/lib/contact";
+import { sendEmail, sendToTelegram } from "./notify";
 import { createRateLimiter } from "./rateLimit";
 
 // 3 messages per 10 minutes from one ip
@@ -15,7 +15,7 @@ export async function sendContactMessage(
   // honeypot is filled = bot. Say ok and do nothing
   if (formData.get("website")) return { status: "success" };
 
-  const input = readContactForm(formData);
+  const input = getFormValues(formData);
   const errors = validateContact(input);
   if (hasErrors(errors)) return { status: "error", errors };
 

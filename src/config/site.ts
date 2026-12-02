@@ -14,25 +14,25 @@ export const socialLinks: SocialLink[] = [
   {
     label: "GitHub",
     href: "https://github.com/bullden",
-    handle: "@bullden",
+    username: "@bullden",
     icon: FaGithub,
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/deniiser",
-    handle: "in/deniiser",
+    username: "in/deniiser",
     icon: FaLinkedin,
   },
   {
     label: "Telegram",
     href: "https://t.me/bullden",
-    handle: "@bullden",
+    username: "@bullden",
     icon: FaTelegram,
   },
   {
     label: "Email",
     href: `mailto:${siteConfig.email}`,
-    handle: siteConfig.email,
+    username: siteConfig.email,
     icon: LuMail,
   },
 ];

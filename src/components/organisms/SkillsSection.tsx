@@ -1,11 +1,11 @@
-import { Eyebrow } from "@/components/atoms/Eyebrow";
+import { Label } from "@/components/atoms/Label";
 import { Section } from "@/components/molecules/Section";
 import { SkillCard } from "@/components/molecules/SkillCard";
 import { experience } from "@/content/experience";
 import { education, languages, skillGroups } from "@/content/skills";
-import { collectTechs } from "@/lib/techFilter";
+import { getAllTechs } from "@/lib/techFilter";
 
-const filterable = collectTechs(experience);
+const filterable = getAllTechs(experience);
 
 export function SkillsSection() {
   return (
@@ -18,14 +18,14 @@ export function SkillsSection() {
 
       <div className="mt-10 grid gap-6 text-sm sm:grid-cols-2">
         <div>
-          <Eyebrow className="mb-2">Education</Eyebrow>
+          <Label className="mb-2">Education</Label>
           <div className="text-fg/85">{education.degree}</div>
           <div className="mt-1 text-subtle">
             {education.school}, {education.period}
           </div>
         </div>
         <div>
-          <Eyebrow className="mb-2">Languages</Eyebrow>
+          <Label className="mb-2">Languages</Label>
           {languages.map((lang) => (
             <div key={lang} className="text-fg/85">
               {lang}

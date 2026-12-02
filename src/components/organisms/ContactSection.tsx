@@ -1,4 +1,4 @@
-import { Eyebrow } from "@/components/atoms/Eyebrow";
+import { Label } from "@/components/atoms/Label";
 import { ContactRow } from "@/components/molecules/ContactRow";
 import { CopyEmailButton } from "@/components/molecules/CopyEmailButton";
 import { Section } from "@/components/molecules/Section";
@@ -20,7 +20,7 @@ export function ContactSection() {
 
       <ContactForm />
 
-      <Eyebrow className="mt-14 mb-4">Or reach me directly</Eyebrow>
+      <Label className="mt-14 mb-4">Or reach me directly</Label>
       <CopyEmailButton email={siteConfig.email} />
 
       <div className="mt-6">

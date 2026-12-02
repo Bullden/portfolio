@@ -4,7 +4,7 @@ export interface SocialLink {
   label: string;
   href: string;
   icon: IconType;
-  handle: string;
+  username: string;
 }
 
 export interface SectionLink {

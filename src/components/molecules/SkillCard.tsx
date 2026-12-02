@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { Eyebrow } from "@/components/atoms/Eyebrow";
+import { Label } from "@/components/atoms/Label";
 import { SkillFilterLink } from "@/components/molecules/SkillFilterLink";
 import type { SkillGroup } from "@/types/content";
 
@@ -11,7 +11,7 @@ interface SkillCardProps {
 export function SkillCard({ group, filterable }: SkillCardProps) {
   return (
     <div className="rounded-lg border border-line bg-surface p-5 transition-colors hover:border-accent/30">
-      <Eyebrow className="mb-3">{group.title}</Eyebrow>
+      <Label className="mb-3">{group.title}</Label>
       <p className="text-sm leading-relaxed text-fg/85">
         {group.items.map((skill, i) => (
           <Fragment key={skill}>

@@ -4,13 +4,13 @@ import type { ReactNode } from "react";
 import { useTechFilter } from "@/hooks/useTechFilter";
 import { cn } from "@/lib/cn";
 
-interface FilterableItemProps {
+interface FilterItemProps {
   stack: string[];
   children: ReactNode;
 }
 
 // fade instead of removing, so the list doesn't jump
-export function FilterableItem({ stack, children }: FilterableItemProps) {
+export function FilterItem({ stack, children }: FilterItemProps) {
   const { activeTech } = useTechFilter();
   const isHidden = activeTech !== null && !stack.includes(activeTech);
 
