@@ -14,11 +14,7 @@ export function FormField({ id, label, error, children }: FormFieldProps) {
         {label}
       </label>
       {children}
-      {error && (
-        <p id={`${id}-error`} className="mt-1.5 text-xs text-danger">
-          {error}
-        </p>
-      )}
+      {error && <p className="mt-1.5 text-xs text-danger">{error}</p>}
     </div>
   );
 }

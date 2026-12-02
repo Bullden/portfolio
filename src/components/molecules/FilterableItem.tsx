@@ -9,18 +9,16 @@ interface FilterableItemProps {
   children: ReactNode;
 }
 
-// we only fade the card instead of removing it, so the list doesn't jump
+// fade instead of removing, so the list doesn't jump
 export function FilterableItem({ stack, children }: FilterableItemProps) {
   const { activeTech } = useTechFilter();
   const isHidden = activeTech !== null && !stack.includes(activeTech);
 
   return (
     <div
-      // inert = can't click or tab into it
-      inert={isHidden}
       className={cn(
         "transition-[opacity,filter] duration-300",
-        isHidden && "opacity-25 blur-[1px]",
+        isHidden && "pointer-events-none opacity-25 blur-[1px]",
       )}
     >
       {children}

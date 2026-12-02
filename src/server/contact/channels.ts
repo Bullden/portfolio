@@ -35,7 +35,7 @@ export async function sendEmail(input: ContactInput): Promise<DeliveryResult> {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      // test sender from resend, only sends to your own email
+      // test sender from resend, only delivers to the account owner's email
       from: "Portfolio <onboarding@resend.dev>",
       to: [to],
       reply_to: input.email,

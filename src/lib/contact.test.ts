@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { hasErrors, readContactForm, validateContact } from "./contact";
 
-const valid = { name: "Jane", email: "jane@company.com", message: "Hi, let's talk about a project" };
+const valid = {
+  name: "John Doe",
+  email: "john.doe@gmail.com",
+  message: "Hi, let's talk about a project",
+};
 
 describe("validateContact", () => {
   it("passes a normal message", () => {
@@ -21,9 +25,9 @@ describe("validateContact", () => {
 
 describe("readContactForm", () => {
   it("trims values and handles missing fields", () => {
-    const fd = new FormData();
-    fd.set("name", "  Jane  ");
+    const formData = new FormData();
+    formData.set("name", "  John Doe  ");
 
-    expect(readContactForm(fd)).toEqual({ name: "Jane", email: "", message: "" });
+    expect(readContactForm(formData)).toEqual({ name: "John Doe", email: "", message: "" });
   });
 });

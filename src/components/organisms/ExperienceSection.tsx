@@ -10,7 +10,7 @@ export function ExperienceSection() {
       <FilterStatus items={experience} />
 
       {/* group/list: hover one card and the others fade */}
-      <ol className="group/list space-y-12">
+      <ul className="group/list space-y-12">
         {experience.map((item) => (
           <li key={item.company}>
             <FilterableItem stack={item.stack}>
@@ -18,7 +18,7 @@ export function ExperienceSection() {
             </FilterableItem>
           </li>
         ))}
-      </ol>
+      </ul>
     </Section>
   );
 }

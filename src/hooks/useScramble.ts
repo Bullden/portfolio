@@ -1,32 +1,22 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { usePrefersReducedMotion } from "./useMediaQuery";
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+=<>/";
-
-interface ScrambleOptions {
-  duration?: number;
-  playOnMount?: boolean;
-}
+const DURATION = 700;
 
 // Text starts as random letters and turns into the real one, left to right
-export function useScramble(
-  text: string,
-  { duration = 700, playOnMount = true }: ScrambleOptions = {},
-) {
+export function useScramble(text: string) {
   const [output, setOutput] = useState(text);
   const frameRef = useRef<number | null>(null);
-  const reducedMotion = usePrefersReducedMotion();
 
   const play = useCallback(() => {
-    if (reducedMotion) return;
     if (frameRef.current) cancelAnimationFrame(frameRef.current);
 
     const startedAt = performance.now();
 
     const tick = (now: number) => {
-      const progress = Math.min((now - startedAt) / duration, 1);
+      const progress = Math.min((now - startedAt) / DURATION, 1);
       const revealed = Math.floor(progress * text.length);
 
       let next = "";
@@ -34,9 +24,9 @@ export function useScramble(
         const char = text[i];
         // keep spaces so words stay separate
         if (i < revealed || char === " ") {
-          next += char;
+          next = next + char;
         } else {
-          next += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+          next = next + GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
         }
       }
       setOutput(next);
@@ -45,14 +35,14 @@ export function useScramble(
     };
 
     frameRef.current = requestAnimationFrame(tick);
-  }, [text, duration, reducedMotion]);
+  }, [text]);
 
   useEffect(() => {
-    if (playOnMount) play();
+    play();
     return () => {
       if (frameRef.current) cancelAnimationFrame(frameRef.current);
     };
-  }, [play, playOnMount]);
+  }, [play]);
 
   return { output, play };
 }

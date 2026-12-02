@@ -1,20 +1,14 @@
 "use server";
 
 import { headers } from "next/headers";
-import {
-  hasErrors,
-  readContactForm,
-  validateContact,
-  type ContactState,
-} from "@/lib/contact";
+import { hasErrors, readContactForm, validateContact, type ContactState } from "@/lib/contact";
 import { sendEmail, sendToTelegram } from "./channels";
 import { createRateLimiter } from "./rateLimit";
 
 // 3 messages per 10 minutes from one ip
 const isAllowed = createRateLimiter(3, 10 * 60 * 1000);
 
-const SEND_FAILED =
-  "Something went wrong on my side. Please email me directly, I'll still get it.";
+const SEND_FAILED = "Something went wrong on my side. Please email me directly, I'll still get it.";
 
 export async function sendContactMessage(
   _prev: ContactState,

@@ -5,8 +5,7 @@ import { useCallback, useSyncExternalStore } from "react";
 const PARAM = "tech";
 const CHANGE_EVENT = "tech-filter-change";
 
-// Filter lives in the URL (?tech=React), so shared links keep it.
-// replaceState doesn't trigger any event, so we fire our own
+// Filter lives in the URL (?tech=Next.js), so shared links keep it
 function subscribe(onChange: () => void) {
   window.addEventListener("popstate", onChange);
   window.addEventListener(CHANGE_EVENT, onChange);

@@ -1,3 +1,5 @@
+import { FaGithub, FaLinkedin, FaTelegram } from "react-icons/fa6";
+import { LuMail } from "react-icons/lu";
 import type { SectionLink, SocialLink } from "@/types/content";
 
 export const siteConfig = {
@@ -13,25 +15,25 @@ export const socialLinks: SocialLink[] = [
     label: "GitHub",
     href: "https://github.com/bullden",
     handle: "@bullden",
-    icon: "github",
+    icon: FaGithub,
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/deniiser",
     handle: "in/deniiser",
-    icon: "linkedin",
+    icon: FaLinkedin,
   },
   {
     label: "Telegram",
     href: "https://t.me/bullden",
     handle: "@bullden",
-    icon: "telegram",
+    icon: FaTelegram,
   },
   {
     label: "Email",
     href: `mailto:${siteConfig.email}`,
     handle: siteConfig.email,
-    icon: "mail",
+    icon: LuMail,
   },
 ];
 

@@ -1,8 +1,8 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ThemeScript } from "@/components/atoms/ThemeScript";
 import { Spotlight } from "@/components/organisms/Spotlight";
 import { siteConfig } from "@/config/site";
+import { ThemeProvider } from "@/providers/ThemeProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -26,31 +26,19 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  colorScheme: "dark light",
-};
-
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    // ThemeScript can change the class before React loads, so no warning here
+    // next-themes sets the class on <html> before React loads
     <html
       lang="en"
-      className={`dark ${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       suppressHydrationWarning
     >
-      <head>
-        <ThemeScript />
-      </head>
       <body className="bg-background font-sans text-muted transition-colors duration-300 selection:bg-accent/30 selection:text-fg">
-        <a
-          href="#content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-accent focus:px-4 focus:py-2 focus:text-background"
-        >
-          Skip to content
-        </a>
-
-        <Spotlight />
-        {children}
+        <ThemeProvider>
+          <Spotlight />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );

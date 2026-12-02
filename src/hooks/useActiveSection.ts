@@ -18,8 +18,8 @@ export function useActiveSection(ids: string[]) {
     );
 
     ids.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
+      const section = document.getElementById(id);
+      if (section) observer.observe(section);
     });
 
     // last section is too short to reach the line, so just pick it at the bottom

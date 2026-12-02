@@ -4,7 +4,7 @@ export const experience: Experience[] = [
   {
     company: "Rezet",
     role: "Full-Stack Engineer",
-    period: "Sep 2025 — Present",
+    period: "Sep 2025 – Present",
     product: "B2C AI-powered content generation platform",
     highlights: [
       "Build Node.js services and APIs alongside the React / Next.js frontend",
@@ -18,7 +18,7 @@ export const experience: Experience[] = [
   {
     company: "Vienna Insurance Group",
     role: "Frontend Engineer",
-    period: "Feb 2023 — Sep 2025",
+    period: "Feb 2023 – Sep 2025",
     product: "Insurance platform for CASCO, travel and other products",
     highlights: [
       "Led the migration to a server-rendered architecture, improving load performance and search visibility",
@@ -31,7 +31,7 @@ export const experience: Experience[] = [
   {
     company: "QIT Software",
     role: "Frontend Developer",
-    period: "Feb 2021 — Feb 2023",
+    period: "Feb 2021 – Feb 2023",
     product: "Travel, subscription and rental platforms",
     highlights: [
       "Took several client products from an empty repository to production",
@@ -43,7 +43,7 @@ export const experience: Experience[] = [
   {
     company: "DZENCode, Fivewalls, Anuitex",
     role: "React Native & Full-Stack",
-    period: "2019 — 2021",
+    period: "2019–2021",
     product: "Crypto trading, food ordering and e-commerce apps",
     highlights: [
       "Performance work and App Store / Google Play releases for a crypto trading app",

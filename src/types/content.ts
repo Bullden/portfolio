@@ -1,20 +1,9 @@
-export type IconName =
-  | "github"
-  | "linkedin"
-  | "telegram"
-  | "mail"
-  | "arrow-up-right"
-  | "copy"
-  | "check"
-  | "close"
-  | "sun"
-  | "moon"
-  | "send";
+import type { IconType } from "react-icons";
 
 export interface SocialLink {
   label: string;
   href: string;
-  icon: IconName;
+  icon: IconType;
   handle: string;
 }
 

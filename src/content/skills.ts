@@ -41,7 +41,7 @@ export const skillGroups: SkillGroup[] = [
 export const education = {
   degree: "MSc, Computer Engineering and Programming",
   school: "National Technical University “Kharkiv Polytechnic Institute”",
-  period: "2016 — 2021",
+  period: "2016–2021",
 };
 
-export const languages = ["Ukrainian — native", "English — B2"];
+export const languages = ["Ukrainian (native)", "English (B2)"];

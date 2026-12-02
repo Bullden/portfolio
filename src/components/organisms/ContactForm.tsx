@@ -1,7 +1,8 @@
 "use client";
 
 import { startTransition, useActionState, useState, type FormEvent } from "react";
-import { Icon } from "@/components/atoms/Icon";
+import { Callout } from "@/components/atoms/Callout";
+import { LuArrowRight, LuCheck } from "react-icons/lu";
 import { Input, Textarea } from "@/components/atoms/TextField";
 import { FormField } from "@/components/molecules/FormField";
 import {
@@ -25,11 +26,10 @@ export function ContactForm() {
     errors = clientErrors || state.errors || {};
   }
 
-  // not using <form action> here: React clears the form after it,
-  // and on error the user would lose the text
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formData = new FormData(e.currentTarget);
+  // not using <form action> here: React clears the form after it
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
 
     const found = validateContact(readContactForm(formData));
     if (hasErrors(found)) {
@@ -43,13 +43,13 @@ export function ContactForm() {
 
   if (state.status === "success") {
     return (
-      <div role="status" className="rounded-lg border border-accent/20 bg-accent/5 p-6">
+      <Callout className="p-6">
         <p className="flex items-center gap-2 font-medium text-fg">
-          <Icon name="check" className="size-5 text-accent" />
+          <LuCheck className="size-5 text-accent" />
           Message sent
         </p>
         <p className="mt-2 text-sm text-muted">Thanks! I&apos;ll get back to you soon.</p>
-      </div>
+      </Callout>
     );
   }
 
@@ -61,9 +61,8 @@ export function ContactForm() {
             id="name"
             name="name"
             autoComplete="name"
-            placeholder="Jane Doe"
+            placeholder="Your name"
             invalid={!!errors.name}
-            aria-describedby={errors.name ? "name-error" : undefined}
           />
         </FormField>
         <FormField id="email" label="Email" error={errors.email}>
@@ -72,9 +71,8 @@ export function ContactForm() {
             name="email"
             type="email"
             autoComplete="email"
-            placeholder="jane@company.com"
+            placeholder="you@company.com"
             invalid={!!errors.email}
-            aria-describedby={errors.email ? "email-error" : undefined}
           />
         </FormField>
       </div>
@@ -86,26 +84,21 @@ export function ContactForm() {
           maxLength={MESSAGE_MAX}
           placeholder="What are you working on?"
           invalid={!!errors.message}
-          aria-describedby={errors.message ? "message-error" : undefined}
         />
       </FormField>
 
       {/* honeypot, only bots fill it */}
-      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      <input type="text" name="website" autoComplete="off" className="hidden" />
 
-      {state.formError && !isPending && (
-        <p role="alert" className="text-sm text-danger">
-          {state.formError}
-        </p>
-      )}
+      {state.formError && !isPending && <p className="text-sm text-danger">{state.formError}</p>}
 
       <button
         type="submit"
         disabled={isPending}
         className="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:cursor-wait disabled:opacity-60"
       >
-        {isPending ? "Sending…" : "Send message"}
-        <Icon name="send" className="size-4" />
+        {isPending ? "Sending..." : "Send message"}
+        <LuArrowRight className="size-4" />
       </button>
     </form>
   );

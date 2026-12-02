@@ -10,7 +10,7 @@ export function Tag({ children, active = false }: TagProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full px-3 py-1 text-xs font-medium leading-5 transition-colors",
+        "inline-flex items-center rounded-full px-3 py-1 text-xs leading-5 font-medium transition-colors",
         active ? "bg-accent text-background" : "bg-accent/10 text-accent",
       )}
     >

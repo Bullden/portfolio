@@ -8,11 +8,9 @@ export function ScrambleName({ text }: { text: string }) {
   return (
     <h1
       onMouseEnter={play}
-      aria-label={text}
       className="cursor-default text-4xl font-bold tracking-tight text-fg sm:text-5xl"
     >
-      {/* screen readers read aria-label, not the random letters */}
-      <span aria-hidden="true">{output}</span>
+      {output}
     </h1>
   );
 }

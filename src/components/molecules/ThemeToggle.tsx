@@ -1,21 +1,21 @@
 "use client";
 
-import { Icon } from "@/components/atoms/Icon";
-import { useTheme } from "@/hooks/useTheme";
+import { useTheme } from "next-themes";
+import { LuMoon, LuSun } from "react-icons/lu";
 
 export function ThemeToggle() {
-  const { theme, toggleTheme } = useTheme();
-  const next = theme === "dark" ? "light" : "dark";
+  const { resolvedTheme, setTheme } = useTheme();
 
   return (
     <button
       type="button"
-      onClick={toggleTheme}
-      aria-label={`Switch to ${next} theme`}
-      title={`Switch to ${next} theme`}
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      title="Toggle theme"
       className="flex size-9 items-center justify-center rounded-full border border-line text-subtle transition-colors hover:border-accent/40 hover:text-fg"
     >
-      <Icon name={theme === "dark" ? "sun" : "moon"} className="size-4" />
+      {/* both icons are rendered, css picks one. Theme is unknown on the server */}
+      <LuSun className="hidden size-4 dark:block" />
+      <LuMoon className="size-4 dark:hidden" />
     </button>
   );
 }

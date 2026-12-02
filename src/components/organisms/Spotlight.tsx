@@ -7,24 +7,24 @@ export function Spotlight() {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
+    const glow = ref.current;
+    if (!glow) return;
 
     let frame = 0;
 
-    const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
+    const onMove = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
 
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
-        el.style.setProperty("--x", `${e.clientX}px`);
-        el.style.setProperty("--y", `${e.clientY}px`);
-        el.style.opacity = "1";
+        glow.style.setProperty("--x", `${event.clientX}px`);
+        glow.style.setProperty("--y", `${event.clientY}px`);
+        glow.style.opacity = "1";
       });
     };
 
     const onLeave = () => {
-      el.style.opacity = "0";
+      glow.style.opacity = "0";
     };
 
     window.addEventListener("pointermove", onMove, { passive: true });
@@ -40,7 +40,6 @@ export function Spotlight() {
   return (
     <div
       ref={ref}
-      aria-hidden="true"
       className="spotlight pointer-events-none fixed inset-0 z-30 opacity-0 transition-opacity duration-500"
     />
   );

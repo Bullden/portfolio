@@ -1,3 +1,4 @@
+import { Eyebrow } from "@/components/atoms/Eyebrow";
 import { Section } from "@/components/molecules/Section";
 import { SkillCard } from "@/components/molecules/SkillCard";
 import { experience } from "@/content/experience";
@@ -15,27 +16,23 @@ export function SkillsSection() {
         ))}
       </div>
 
-      <dl className="mt-10 grid gap-6 text-sm sm:grid-cols-2">
+      <div className="mt-10 grid gap-6 text-sm sm:grid-cols-2">
         <div>
-          <dt className="mb-2 text-xs font-semibold uppercase tracking-widest text-subtle">
-            Education
-          </dt>
-          <dd className="text-fg/85">{education.degree}</dd>
-          <dd className="mt-1 text-subtle">
+          <Eyebrow className="mb-2">Education</Eyebrow>
+          <div className="text-fg/85">{education.degree}</div>
+          <div className="mt-1 text-subtle">
             {education.school}, {education.period}
-          </dd>
+          </div>
         </div>
         <div>
-          <dt className="mb-2 text-xs font-semibold uppercase tracking-widest text-subtle">
-            Languages
-          </dt>
+          <Eyebrow className="mb-2">Languages</Eyebrow>
           {languages.map((lang) => (
-            <dd key={lang} className="text-fg/85">
+            <div key={lang} className="text-fg/85">
               {lang}
-            </dd>
+            </div>
           ))}
         </div>
-      </dl>
+      </div>
     </Section>
   );
 }

@@ -8,18 +8,14 @@ export function SectionNav() {
   const activeId = useActiveSection(sectionIds);
 
   return (
-    <nav aria-label="In-page navigation" className="hidden lg:block">
+    <nav className="hidden lg:block">
       <ul className="mt-14 w-max space-y-1">
         {sections.map(({ id, label }) => {
           const isActive = id === activeId;
 
           return (
             <li key={id}>
-              <a
-                href={`#${id}`}
-                aria-current={isActive ? "true" : undefined}
-                className="group flex items-center gap-4 py-2.5"
-              >
+              <a href={`#${id}`} className="group flex items-center gap-4 py-2.5">
                 <span
                   className={cn(
                     "h-px bg-faint transition-all duration-300 group-hover:w-16 group-hover:bg-fg",
@@ -28,7 +24,7 @@ export function SectionNav() {
                 />
                 <span
                   className={cn(
-                    "text-xs font-semibold uppercase tracking-widest transition-colors group-hover:text-fg",
+                    "text-xs font-semibold tracking-widest uppercase transition-colors group-hover:text-fg",
                     isActive ? "text-fg" : "text-subtle",
                   )}
                 >

@@ -12,19 +12,12 @@ type InputProps = InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean };
 type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & { invalid?: boolean };
 
 export function Input({ invalid, className, ...props }: InputProps) {
-  return (
-    <input
-      aria-invalid={invalid || undefined}
-      className={cn(base, borderClass(invalid), className)}
-      {...props}
-    />
-  );
+  return <input className={cn(base, borderClass(invalid), className)} {...props} />;
 }
 
 export function Textarea({ invalid, className, ...props }: TextareaProps) {
   return (
     <textarea
-      aria-invalid={invalid || undefined}
       className={cn(base, "min-h-32 resize-y", borderClass(invalid), className)}
       {...props}
     />

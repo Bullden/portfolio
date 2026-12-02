@@ -17,7 +17,7 @@ export interface ContactState {
 export const MESSAGE_MIN = 10;
 export const MESSAGE_MAX = 2000;
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export function readContactForm(formData: FormData): ContactInput {
   return {
@@ -33,10 +33,11 @@ export function validateContact({ name, email, message }: ContactInput) {
   if (!name) errors.name = "Please tell me your name";
   else if (name.length > 100) errors.name = "That name is a bit too long";
 
-  if (!EMAIL_RE.test(email)) errors.email = "This doesn't look like an email";
+  if (!EMAIL_PATTERN.test(email)) errors.email = "This doesn't look like an email";
 
   if (message.length < MESSAGE_MIN) errors.message = `At least ${MESSAGE_MIN} characters, please`;
-  else if (message.length > MESSAGE_MAX) errors.message = `Please keep it under ${MESSAGE_MAX} characters`;
+  else if (message.length > MESSAGE_MAX)
+    errors.message = `Please keep it under ${MESSAGE_MAX} characters`;
 
   return errors;
 }
