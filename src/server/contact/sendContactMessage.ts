@@ -8,8 +8,6 @@ import { createRateLimiter } from "./rateLimit";
 // 3 messages per 10 minutes from one ip
 const isAllowed = createRateLimiter(3, 10 * 60 * 1000);
 
-const SEND_FAILED = "Something went wrong on my side. Please email me directly, I'll still get it.";
-
 export async function sendContactMessage(
   _prev: ContactState,
   formData: FormData,
@@ -31,13 +29,16 @@ export async function sendContactMessage(
 
   let delivered = 0;
   for (const result of results) {
-    if (result.status === "fulfilled" && result.value === "sent") delivered++;
+    if (result.status === "fulfilled" && result.value) delivered++;
     if (result.status === "rejected") console.error("[contact]", result.reason);
   }
 
   if (delivered === 0) {
     console.error("[contact] message was not delivered, check env variables");
-    return { status: "error", formError: SEND_FAILED };
+    return {
+      status: "error",
+      formError: "Something went wrong on my side. Please email me directly, I'll still get it.",
+    };
   }
 
   return { status: "success" };

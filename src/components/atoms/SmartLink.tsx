@@ -10,7 +10,7 @@ export function SmartLink({ href, ...props }: SmartLinkProps) {
     <a
       href={href}
       target={isExternal ? "_blank" : undefined}
-      rel={isExternal ? "noreferrer noopener" : undefined}
+      rel={isExternal ? "noreferrer" : undefined}
       {...props}
     />
   );

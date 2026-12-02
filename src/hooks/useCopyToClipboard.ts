@@ -1,29 +1,25 @@
-"use client";
+import { useEffect, useRef, useState } from "react";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-
-export function useCopyToClipboard(resetAfter = 2000) {
+export function useCopyToClipboard() {
   const [copied, setCopied] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const timeoutRef = useRef<number>(undefined);
 
-  useEffect(() => () => clearTimeout(timeoutRef.current), []);
+  useEffect(() => {
+    return () => clearTimeout(timeoutRef.current);
+  }, []);
 
-  const copy = useCallback(
-    async (text: string) => {
-      try {
-        await navigator.clipboard.writeText(text);
-      } catch {
-        // browser can block clipboard (http, iframe), nothing to do here
-        return false;
-      }
+  async function copy(text: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      // browser can block clipboard (http, iframe)
+      return;
+    }
 
-      setCopied(true);
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = setTimeout(() => setCopied(false), resetAfter);
-      return true;
-    },
-    [resetAfter],
-  );
+    setCopied(true);
+    clearTimeout(timeoutRef.current);
+    timeoutRef.current = window.setTimeout(() => setCopied(false), 2000);
+  }
 
   return { copied, copy };
 }

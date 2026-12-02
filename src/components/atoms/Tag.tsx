@@ -6,7 +6,7 @@ interface TagProps {
   active?: boolean;
 }
 
-export function Tag({ children, active = false }: TagProps) {
+export function Tag({ children, active }: TagProps) {
   return (
     <span
       className={cn(

@@ -1,16 +1,14 @@
 import type { ContactInput } from "@/lib/contact";
 
-// "skipped" = not set up in .env
-export type DeliveryResult = "sent" | "skipped";
-
 export function formatMessage({ name, email, message }: ContactInput) {
   return `New message from the portfolio\n\nName: ${name}\nEmail: ${email}\n\n${message}`;
 }
 
-export async function sendToTelegram(input: ContactInput): Promise<DeliveryResult> {
+// both return false if the channel isn't set up in .env
+export async function sendToTelegram(input: ContactInput) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
-  if (!token || !chatId) return "skipped";
+  if (!token || !chatId) return false;
 
   const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
     method: "POST",
@@ -20,13 +18,13 @@ export async function sendToTelegram(input: ContactInput): Promise<DeliveryResul
 
   // don't put the url in the error, it contains the token
   if (!res.ok) throw new Error(`Telegram API responded with ${res.status}`);
-  return "sent";
+  return true;
 }
 
-export async function sendEmail(input: ContactInput): Promise<DeliveryResult> {
+export async function sendEmail(input: ContactInput) {
   const apiKey = process.env.RESEND_API_KEY;
   const to = process.env.CONTACT_EMAIL;
-  if (!apiKey || !to) return "skipped";
+  if (!apiKey || !to) return false;
 
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -45,5 +43,5 @@ export async function sendEmail(input: ContactInput): Promise<DeliveryResult> {
   });
 
   if (!res.ok) throw new Error(`Resend API responded with ${res.status}`);
-  return "sent";
+  return true;
 }

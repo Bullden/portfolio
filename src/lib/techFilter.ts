@@ -1,14 +1,9 @@
 import type { Experience } from "@/types/content";
 
-export function usesTech(item: Experience, tech: string | null) {
-  if (!tech) return true;
-  return item.stack.includes(tech);
-}
-
-export function countByTech(items: Experience[], tech: string | null) {
+export function countByTech(items: Experience[], tech: string) {
   let count = 0;
   for (const item of items) {
-    if (usesTech(item, tech)) count++;
+    if (item.stack.includes(tech)) count++;
   }
   return count;
 }

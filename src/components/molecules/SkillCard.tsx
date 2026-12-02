@@ -11,9 +11,7 @@ interface SkillCardProps {
 export function SkillCard({ group, filterable }: SkillCardProps) {
   return (
     <div className="rounded-lg border border-line bg-surface p-5 transition-colors hover:border-accent/30">
-      <Eyebrow as="h3" className="mb-3">
-        {group.title}
-      </Eyebrow>
+      <Eyebrow className="mb-3">{group.title}</Eyebrow>
       <p className="text-sm leading-relaxed text-fg/85">
         {group.items.map((skill, i) => (
           <Fragment key={skill}>

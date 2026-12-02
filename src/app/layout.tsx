@@ -18,12 +18,6 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: `${siteConfig.name} · ${siteConfig.role}`,
   description: siteConfig.tagline,
-  authors: [{ name: siteConfig.name }],
-  openGraph: {
-    title: siteConfig.name,
-    description: siteConfig.tagline,
-    type: "website",
-  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

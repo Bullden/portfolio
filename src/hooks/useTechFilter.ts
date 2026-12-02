@@ -1,6 +1,4 @@
-"use client";
-
-import { useCallback, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
 const PARAM = "tech";
 const CHANGE_EVENT = "tech-filter-change";
@@ -19,24 +17,23 @@ function getSnapshot() {
   return new URLSearchParams(window.location.search).get(PARAM);
 }
 
+function setTech(tech: string | null) {
+  const url = new URL(window.location.href);
+  if (tech) {
+    url.searchParams.set(PARAM, tech);
+  } else {
+    url.searchParams.delete(PARAM);
+  }
+  window.history.replaceState(null, "", url);
+  window.dispatchEvent(new Event(CHANGE_EVENT));
+}
+
 export function useTechFilter() {
   const activeTech = useSyncExternalStore(subscribe, getSnapshot, () => null);
 
-  const setTech = useCallback((tech: string | null) => {
-    const url = new URL(window.location.href);
-    if (tech) {
-      url.searchParams.set(PARAM, tech);
-    } else {
-      url.searchParams.delete(PARAM);
-    }
-    window.history.replaceState(null, "", url);
-    window.dispatchEvent(new Event(CHANGE_EVENT));
-  }, []);
-
-  const toggleTech = useCallback(
-    (tech: string) => setTech(getSnapshot() === tech ? null : tech),
-    [setTech],
-  );
+  function toggleTech(tech: string) {
+    setTech(activeTech === tech ? null : tech);
+  }
 
   return { activeTech, setTech, toggleTech };
 }

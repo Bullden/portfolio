@@ -1,5 +1,3 @@
-"use client";
-
 import { useEffect, useState } from "react";
 
 // Highlights the nav item for the section on screen.
@@ -29,7 +27,7 @@ export function useActiveSection(ids: string[]) {
       if (scrolledToBottom) setActiveId(ids[ids.length - 1]);
     };
 
-    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll);
 
     return () => {
       observer.disconnect();
